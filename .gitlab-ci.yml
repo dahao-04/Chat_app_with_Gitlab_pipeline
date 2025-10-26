@@ -9,7 +9,7 @@ build:
     - docker login haoda.duckdns.org -u admin -p Harbor12345
   script:
     - export TAG="$(date +%Y%m%d)-$CI_PIPELINE_IID"
-    - docker compose build
+    - docker compose -f docker-compose.build.yml build
     - echo "Building app..."
     - docker tag chatapp-client:latest ${IMAGE_PREFIX}/chatapp-client:${TAG}
     - docker push ${IMAGE_PREFIX}/chatapp-client:${TAG}
@@ -29,6 +29,7 @@ deploy:
   stage: deploy
   script:
     - echo "Deploying app..."
+    - scp -o StrictHostKeyChecking=no docker-compose.deploy.yml haoda@192.168.85.152:/demoapp/
     - |
       sshpass -p 123 ssh -o StrictHostKeyChecking=no haoda@192.168.85.152 "
         cd /demoapp &&

@@ -1,0 +1,7 @@
+services:
+  api-server:
+    image: haoda.duckdns.org/demo/chatapp-api-server:latest
+  chat-server:
+    image: haoda.duckdns.org/demo/chatapp-chat-server:latest
+  client:
+    image: haoda.duckdns.org/demo/chatapp-client:latest
