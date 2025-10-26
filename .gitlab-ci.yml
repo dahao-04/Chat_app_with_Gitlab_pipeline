@@ -11,24 +11,20 @@ build:
   script:
     - docker compose build
     - echo "Building app..."
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "develop" ]; then
-        docker tag client:latest ${IMAGE_PREFIX}/client:${TAG}
-        docker push ${IMAGE_PREFIX}/client:${TAG}
-        docker tag api-server:latest ${IMAGE_PREFIX}/api-server:${TAG}
-        docker push ${IMAGE_PREFIX}/api-server:${TAG}
-        docker tag chat-server:latest ${IMAGE_PREFIX}/chat-server:${TAG}
-        docker push ${IMAGE_PREFIX}/chat-server:${TAG}
-      fi
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
-        docker tag ${IMAGE_PREFIX}/client:${TAG} ${IMAGE_PREFIX}/client:latest
-        docker tag ${IMAGE_PREFIX}/api-server:${TAG} ${IMAGE_PREFIX}/api-server:latest
-        docker tag ${IMAGE_PREFIX}/chat-server:${TAG} ${IMAGE_PREFIX}/chat-server:latest
-        docker push ${IMAGE_PREFIX}/client:latest
-        docker push ${IMAGE_PREFIX}/api-server:latest
-        docker push ${IMAGE_PREFIX}/chat-server:latest
-      fi
+    - docker tag client:latest ${IMAGE_PREFIX}/client:${TAG}
+    - docker push ${IMAGE_PREFIX}/client:${TAG}
+    - docker tag api-server:latest ${IMAGE_PREFIX}/api-server:${TAG}
+    - docker push ${IMAGE_PREFIX}/api-server:${TAG}
+    - docker tag chat-server:latest ${IMAGE_PREFIX}/chat-server:${TAG}
+    - docker push ${IMAGE_PREFIX}/chat-server:${TAG}
+    - docker tag ${IMAGE_PREFIX}/client:${TAG} ${IMAGE_PREFIX}/client:latest
+    - docker tag ${IMAGE_PREFIX}/api-server:${TAG} ${IMAGE_PREFIX}/api-server:latest
+    - docker tag ${IMAGE_PREFIX}/chat-server:${TAG} ${IMAGE_PREFIX}/chat-server:latest
+    - docker push ${IMAGE_PREFIX}/client:latest
+    - docker push ${IMAGE_PREFIX}/api-server:latest
+    - docker push ${IMAGE_PREFIX}/chat-server:latest
+  only:
+    - main
 deploy:
   stage: deploy
   image: alpine:latest
