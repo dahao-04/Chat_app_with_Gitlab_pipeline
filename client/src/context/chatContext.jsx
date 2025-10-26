@@ -67,7 +67,7 @@ export const ChatProvider = ({children}) => {
 
     // 1. initialize socket only once per user change
     useEffect(() => {
-        const sock = io('https://chatapp-1-niuf.onrender.com', {
+        const sock = io('http://localhost:3001/', {
             auth: {
                 token: token
             }

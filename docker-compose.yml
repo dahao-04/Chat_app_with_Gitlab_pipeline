@@ -1,0 +1,24 @@
+services:
+  api-server:
+    build:
+      context: ./api-server
+    container_name: api-server
+    restart: always
+    ports:
+      - "3000:3000"
+  
+  chat-server:
+    build:
+      context: ./chat-server
+    container_name: chat-server
+    restart: always
+    ports:
+      - "3001:3001"
+  
+  client:
+    build:
+      context: ./client
+    container_name: client
+    restart: always
+    ports:
+      - "8080:80"
