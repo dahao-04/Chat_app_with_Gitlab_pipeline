@@ -27,7 +27,6 @@ build:
     - main
 deploy:
   stage: deploy
-  image: alpine/sshpass:latest
   script:
     - echo "Deploying app..."
     - |
