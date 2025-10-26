@@ -14,18 +14,18 @@ build:
     - echo "IMAGE_PREFIX=$IMAGE_PREFIX"
     - echo "TAG=$TAG"
     - docker images
-    - docker tag client:latest ${IMAGE_PREFIX}/client:${TAG}
-    - docker push ${IMAGE_PREFIX}/client:${TAG}
-    - docker tag api-server:latest ${IMAGE_PREFIX}/api-server:${TAG}
-    - docker push ${IMAGE_PREFIX}/api-server:${TAG}
-    - docker tag chat-server:latest ${IMAGE_PREFIX}/chat-server:${TAG}
-    - docker push ${IMAGE_PREFIX}/chat-server:${TAG}
-    - docker tag ${IMAGE_PREFIX}/client:${TAG} ${IMAGE_PREFIX}/client:latest
-    - docker tag ${IMAGE_PREFIX}/api-server:${TAG} ${IMAGE_PREFIX}/api-server:latest
-    - docker tag ${IMAGE_PREFIX}/chat-server:${TAG} ${IMAGE_PREFIX}/chat-server:latest
-    - docker push ${IMAGE_PREFIX}/client:latest
-    - docker push ${IMAGE_PREFIX}/api-server:latest
-    - docker push ${IMAGE_PREFIX}/chat-server:latest
+    - docker tag chatapp-client:latest ${IMAGE_PREFIX}/chatapp-client:${TAG}
+    - docker push ${IMAGE_PREFIX}/chatapp-client:${TAG}
+    - docker tag chatapp-api-server:latest ${IMAGE_PREFIX}/chatapp-api-server:${TAG}
+    - docker push ${IMAGE_PREFIX}/chatapp-api-server:${TAG}
+    - docker tag chatapp-chat-server:latest ${IMAGE_PREFIX}/chatapp-chat-server:${TAG}
+    - docker push ${IMAGE_PREFIX}/chatapp-chat-server:${TAG}
+    - docker tag ${IMAGE_PREFIX}/chatapp-client:${TAG} ${IMAGE_PREFIX}/chatapp-client:latest
+    - docker tag ${IMAGE_PREFIX}/chatapp-api-server:${TAG} ${IMAGE_PREFIX}/chatapp-api-server:latest
+    - docker tag ${IMAGE_PREFIX}/chatapp-chat-server:${TAG} ${IMAGE_PREFIX}/chatapp-chat-server:latest
+    - docker push ${IMAGE_PREFIX}/chatapp-client:latest
+    - docker push ${IMAGE_PREFIX}/chatapp-api-server:latest
+    - docker push ${IMAGE_PREFIX}/chatapp-chat-server:latest
   only:
     - main
 deploy:
