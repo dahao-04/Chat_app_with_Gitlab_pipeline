@@ -34,8 +34,8 @@ deploy:
       sshpass -p 123 ssh -o StrictHostKeyChecking=no haoda@192.168.85.152 "
         cd /demoapp &&
         docker login haoda.duckdns.org -u admin -p Harbor12345 &&
-        docker compose pull &&
-        docker compose up -d -f docker-compose.deploy.yml
+        docker compose -f docker-compose.deploy.yml pull &&
+        docker compose -f docker-compose.deploy.yml up -d
       "
   only:
     - main
