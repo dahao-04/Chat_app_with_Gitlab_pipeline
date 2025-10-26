@@ -29,7 +29,7 @@ deploy:
   stage: deploy
   script:
     - echo "Deploying app..."
-    - scp -o StrictHostKeyChecking=no docker-compose.deploy.yml haoda@192.168.85.152:/demoapp/
+    - sshpass -p 123 scp -o StrictHostKeyChecking=no docker-compose.deploy.yml haoda@192.168.85.152:/demoapp/
     - |
       sshpass -p 123 ssh -o StrictHostKeyChecking=no haoda@192.168.85.152 "
         cd /demoapp &&
