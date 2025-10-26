@@ -11,6 +11,9 @@ build:
   script:
     - docker compose build
     - echo "Building app..."
+    - echo "IMAGE_PREFIX=$IMAGE_PREFIX"
+    - echo "TAG=$TAG"
+    - docker images
     - docker tag client:latest ${IMAGE_PREFIX}/client:${TAG}
     - docker push ${IMAGE_PREFIX}/client:${TAG}
     - docker tag api-server:latest ${IMAGE_PREFIX}/api-server:${TAG}
