@@ -35,7 +35,7 @@ deploy:
         cd /demoapp &&
         docker login haoda.duckdns.org -u admin -p Harbor12345 &&
         docker compose pull &&
-        docker compose up -d
+        docker compose up -d -f docker-compose.deploy.yml
       "
   only:
     - main
