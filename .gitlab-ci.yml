@@ -27,9 +27,7 @@ build:
     - main
 deploy:
   stage: deploy
-  image: alpine:latest
-  before_script:
-    - apk add --no-cache openssh-client sshpass
+  image: alpine/sshpass:latest
   script:
     - echo "Deploying app..."
     - |
