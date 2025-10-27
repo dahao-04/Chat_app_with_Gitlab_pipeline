@@ -13,7 +13,7 @@ const ChatHeader = ({socket}) => {
                     <img
                         alt="Current chat user avatar"
                         className="w-[6vh] h-[6vh] rounded-full"
-                        src={`http://localhost:3000${currentSender.url}`}
+                        src={`http://192.168.85.152:3000${currentSender.url}`}
                     />
                     <span className={`absolute rounded-full w-[2vh] h-[2vh] right-0 bottom-0
                         ${currentSender.type === 'direct' ? currentSender.persence === 'online' ? 'bg-green-500' : 'bg-gray-400' : 'hidden'}`}></span>

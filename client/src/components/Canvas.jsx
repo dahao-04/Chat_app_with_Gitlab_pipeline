@@ -198,7 +198,7 @@ const Canvas = ({ title, show, onClose, socket }) => {
                     <header className="flex-col justify-items-center p-4 border-b border-gray-300 rounded-t-lg">
                         <img 
                             className="w-20 h-20 rounded-full object-cover shrink-0"
-                            src={`http://localhost:3000${currentSender.url}`}
+                            src={`http://192.168.85.152:3000${currentSender.url}`}
                             alt="" 
                         />
                         <h2 className="text-lg font-semibold text-white">{title}</h2>
