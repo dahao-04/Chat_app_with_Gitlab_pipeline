@@ -2,46 +2,40 @@ stages:
   - build
   - deploy
 variables:
-  TAG: "$(date +%Y%m%d)-$CI_PIPELINE_IID"
   IMAGE_PREFIX: "haoda.duckdns.org/demo"
 build:
   stage: build
   before_script:
-    - docker login haoda.duckdns.org -u demo -p Anhhao123
+    - docker login haoda.duckdns.org -u admin -p Harbor12345
   script:
-    - docker compose build
+    - export TAG="$(date +%Y%m%d)-$CI_PIPELINE_IID"
+    - docker compose -f docker-compose.build.yml build
     - echo "Building app..."
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "develop" ]; then
-        docker tag client:latest ${IMAGE_PREFIX}/client:${TAG}
-        docker push ${IMAGE_PREFIX}/client:${TAG}
-        docker tag api-server:latest ${IMAGE_PREFIX}/api-server:${TAG}
-        docker push ${IMAGE_PREFIX}/api-server:${TAG}
-        docker tag chat-server:latest ${IMAGE_PREFIX}/chat-server:${TAG}
-        docker push ${IMAGE_PREFIX}/chat-server:${TAG}
-      fi
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
-        docker tag ${IMAGE_PREFIX}/client:${TAG} ${IMAGE_PREFIX}/client:latest
-        docker tag ${IMAGE_PREFIX}/api-server:${TAG} ${IMAGE_PREFIX}/api-server:latest
-        docker tag ${IMAGE_PREFIX}/chat-server:${TAG} ${IMAGE_PREFIX}/chat-server:latest
-        docker push ${IMAGE_PREFIX}/client:latest
-        docker push ${IMAGE_PREFIX}/api-server:latest
-        docker push ${IMAGE_PREFIX}/chat-server:latest
-      fi
+    - docker tag chatapp-client:latest ${IMAGE_PREFIX}/chatapp-client:${TAG}
+    - docker push ${IMAGE_PREFIX}/chatapp-client:${TAG}
+    - docker tag chatapp-api-server:latest ${IMAGE_PREFIX}/chatapp-api-server:${TAG}
+    - docker push ${IMAGE_PREFIX}/chatapp-api-server:${TAG}
+    - docker tag chatapp-chat-server:latest ${IMAGE_PREFIX}/chatapp-chat-server:${TAG}
+    - docker push ${IMAGE_PREFIX}/chatapp-chat-server:${TAG}
+    - docker tag ${IMAGE_PREFIX}/chatapp-client:${TAG} ${IMAGE_PREFIX}/chatapp-client:latest
+    - docker tag ${IMAGE_PREFIX}/chatapp-api-server:${TAG} ${IMAGE_PREFIX}/chatapp-api-server:latest
+    - docker tag ${IMAGE_PREFIX}/chatapp-chat-server:${TAG} ${IMAGE_PREFIX}/chatapp-chat-server:latest
+    - docker push ${IMAGE_PREFIX}/chatapp-client:latest
+    - docker push ${IMAGE_PREFIX}/chatapp-api-server:latest
+    - docker push ${IMAGE_PREFIX}/chatapp-chat-server:latest
+  only:
+    - main
 deploy:
   stage: deploy
-  image: alpine:latest
-  before_script:
-    - apk add --no-cache openssh-client sshpass
   script:
     - echo "Deploying app..."
+    - sshpass -p 123 scp -o StrictHostKeyChecking=no docker-compose.deploy.yml haoda@192.168.85.152:/demoapp/
     - |
       sshpass -p 123 ssh -o StrictHostKeyChecking=no haoda@192.168.85.152 "
         cd /demoapp &&
-        docker login haoda.duckdns.org -u demo -p Anhhao123 &&
-        docker compose pull &&
-        docker compose up -d
+        docker login haoda.duckdns.org -u admin -p Harbor12345 &&
+        docker compose -f docker-compose.deploy.yml pull &&
+        docker compose -f docker-compose.deploy.yml up -d
       "
   only:
     - main

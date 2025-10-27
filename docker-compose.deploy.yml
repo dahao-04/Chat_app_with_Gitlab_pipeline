@@ -1,0 +1,16 @@
+services:
+  api-server:
+    image: haoda.duckdns.org/demo/chatapp-api-server:latest
+    container_name: api-server
+    ports:
+     - "3000:3000"
+  chat-server:
+    image: haoda.duckdns.org/demo/chatapp-chat-server:latest
+    container_name: chat-serer
+    ports:
+      - "3001:3001"
+  client:
+    image: haoda.duckdns.org/demo/chatapp-client:latest
+    container_name: client
+    ports:
+      - "8080:80"

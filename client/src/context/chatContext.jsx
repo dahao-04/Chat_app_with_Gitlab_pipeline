@@ -67,7 +67,7 @@ export const ChatProvider = ({children}) => {
 
     // 1. initialize socket only once per user change
     useEffect(() => {
-        const sock = io('http://localhost:3001/', {
+        const sock = io('http://192.168.85.152:3001/', {
             auth: {
                 token: token
             }

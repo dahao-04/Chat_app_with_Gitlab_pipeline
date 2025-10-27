@@ -121,7 +121,7 @@ export default function ChatFooter({ sendMess, showScrollBtn, scrollToBottom }) 
                 {stickerSet.stickers.map((stickerUrl, index) => (
                   <img
                     key={index}
-                    src={`http://localhost:3000${stickerUrl}`}
+                    src={`http://192.168.85.152:3000${stickerUrl}`}
                     alt="sticker"
                     className="w-12 h-12 cursor-pointer hover:scale-110 duration-200"
                     onClick={()=> handleSendSticker(stickerUrl)}

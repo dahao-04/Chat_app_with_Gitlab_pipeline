@@ -21,7 +21,7 @@ const Inbox = ({ user, mess, onClick, presence }) => {
         ? sender?.user_name
         : mess.groupId?.group_name;
 
-    const avatarSrc = `http://localhost:3000${mess.groupId ? mess.groupId.avatar_url : sender?.avatar_url}`;
+    const avatarSrc = `http://192.168.85.152:3000${mess.groupId ? mess.groupId.avatar_url : sender?.avatar_url}`;
     const showPresence = mess.type === 'direct';
 
     return (

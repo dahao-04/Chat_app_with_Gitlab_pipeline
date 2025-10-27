@@ -1,7 +1,7 @@
 import axiosR from 'axios';
 
 const axios = axiosR.create({
-  baseURL: 'http://localhost:3000/',
+  baseURL: 'http://192.168.85.152:3000/',
   withCredentials: true,
 });
 
